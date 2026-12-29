@@ -1,0 +1,21 @@
+# Секреты и локальные настройки (НИКОГДА не коммитить!)
+.env
+
+# Виртуальное окружение Python и кэш
+.venv/
+__pycache__/
+*.pyc
+
+# Сырые данные (большие файлы и датасеты не хранят в Git)
+data/raw/*.csv
+data/raw/*.parquet
+
+# Артефакты dbt и логи
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+*.log
+
+# Системные и IDE-файлы
+.DS_Store
+.vscode/

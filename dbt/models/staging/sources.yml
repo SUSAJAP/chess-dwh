@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: "Сырые данные, загруженные из games.csv через Python"
+    tables:
+      - name: games
+        description: "Сырая таблица шахматных партий с Lichess (все колонки TEXT)"

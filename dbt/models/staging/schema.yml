@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_games
+    description: "Очищенные и дедуплицированные шахматные партии с хэш-ключами для Data Vault"
+    columns:
+      - name: game_id
+        description: "Уникальный бизнес-ключ партии"
+        tests:
+          - unique
+          - not_null
+      - name: game_hk
+        description: "MD5 хэш-ключ партии"
+        tests:
+          - unique
+          - not_null
+      - name: winner
+        description: "Победитель партии"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["white", "black", "draw"]
+      - name: victory_status
+        description: "Способ завершения партии"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["mate", "resign", "outoftime", "draw"]

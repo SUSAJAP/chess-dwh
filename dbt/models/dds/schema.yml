@@ -1,0 +1,69 @@
+version: 2
+
+models:
+  - name: hub_game
+    description: "Data Vault Hub: уникальные бизнес-ключи шахматных партий"
+    columns:
+      - name: game_hk
+        tests:
+          - unique
+          - not_null
+
+  - name: hub_player
+    description: "Data Vault Hub: уникальные игроки (белые и чёрные)"
+    columns:
+      - name: player_hk
+        tests:
+          - unique
+          - not_null
+
+  - name: hub_opening
+    description: "Data Vault Hub: уникальные шахматные дебюты"
+    columns:
+      - name: opening_hk
+        tests:
+          - unique
+          - not_null
+
+  - name: link_game_participants
+    description: "Data Vault Link: связь партии с белым игроком, чёрным игроком и дебютом"
+    columns:
+      - name: game_link_hk
+        tests:
+          - unique
+          - not_null
+      - name: game_hk
+        tests:
+          - not_null
+          - relationships:
+              to: ref('hub_game')
+              field: game_hk
+      - name: white_player_hk
+        tests:
+          - not_null
+          - relationships:
+              to: ref('hub_player')
+              field: player_hk
+      - name: black_player_hk
+        tests:
+          - not_null
+          - relationships:
+              to: ref('hub_player')
+              field: player_hk
+      - name: opening_hk
+        tests:
+          - not_null
+          - relationships:
+              to: ref('hub_opening')
+              field: opening_hk
+
+  - name: sat_game_details
+    description: "Data Vault Satellite: описательные атрибуты и метрики партии"
+    columns:
+      - name: game_hk
+        tests:
+          - unique
+          - not_null
+          - relationships:
+              to: ref('hub_game')
+              field: game_hk

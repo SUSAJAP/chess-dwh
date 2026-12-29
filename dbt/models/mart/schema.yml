@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: mart_opening_stats
+    description: "Витрина аналитики по шахматным дебютам"
+    columns:
+      - name: opening_eco
+        tests:
+          - not_null
+      - name: opening_name
+        tests:
+          - not_null
+      - name: games_count
+        tests:
+          - not_null
+
+  - name: mart_player_stats
+    description: "Витрина статистики по игрокам (общее число партий, винрейт, средний рейтинг)"
+    columns:
+      - name: player_id
+        tests:
+          - unique
+          - not_null
+      - name: total_games
+        tests:
+          - not_null
